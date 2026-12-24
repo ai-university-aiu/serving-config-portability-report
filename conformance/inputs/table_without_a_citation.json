@@ -1,0 +1,3355 @@
+{
+ "mapping_format_version": "1",
+ "mapping_version": "1.0.0",
+ "mapping_date": "2026-12-24",
+ "sources": [
+  {
+   "source_id": "sagemaker_endpoint_config",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_production_variant",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_serverless_config",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantServerlessConfig.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_instance_scaling",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantManagedInstanceScaling.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_data_capture",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DataCaptureConfig.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_container",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ContainerDefinition.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "sagemaker_describe_endpoint_config",
+   "url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpointConfig.html",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "kubernetes_object_metadata",
+   "url": "https://kubernetes.io/docs/reference/kubernetes-api/definitions/object-meta-v1-meta/",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "vertex_endpoint",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "vertex_dedicated_resources",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "vertex_automatic_resources",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/AutomaticResources",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "vertex_machine_spec",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#MachineSpec",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "vertex_container",
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/ModelContainerSpec",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "azure_deployment",
+   "url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "azure_endpoint",
+   "url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online?view=azureml-api-2",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "azure_autoscale",
+   "url": "https://learn.microsoft.com/en-us/azure/machine-learning/how-to-autoscale-endpoints?view=azureml-api-2",
+   "opened_on": "2026-12-24"
+  },
+  {
+   "source_id": "kserve_api",
+   "url": "https://kserve.github.io/website/docs/reference/crd-api",
+   "opened_on": "2026-12-24"
+  }
+ ],
+ "platforms": {
+  "sagemaker": {
+   "fields": [
+    {
+     "path": "EndpointConfigName",
+     "concept": "configuration_name",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "displayName",
+       "citation": "vertex_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].VariantName",
+     "concept": "variant_name",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].displayName",
+       "citation": "vertex_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_deployment",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ModelName",
+     "concept": "model_reference",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].model",
+       "citation": "vertex_endpoint",
+       "note": "The model must be registered again and referenced by its new resource name."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "model",
+       "citation": "azure_deployment",
+       "note": "The model must be registered again and referenced in the new form."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.storageUri",
+       "citation": "kserve_api",
+       "note": "The reference must become a storage location plus a model format."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].InstanceType",
+     "concept": "instance_type",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+       "citation": "vertex_machine_spec",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "An instance type must become processor, memory, and accelerator requests."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].InitialInstanceCount",
+     "concept": "initial_instance_count",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "The target states a minimum and a maximum, and no separate starting count.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "exact",
+       "target_path": "instance_count",
+       "citation": "azure_deployment",
+       "note": "Both state how many instances run at the start.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.minReplicas",
+       "citation": "kserve_api",
+       "note": "The target states a minimum and a maximum, and no separate starting count.",
+       "target_minimum": 0,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ManagedInstanceScaling.MinInstanceCount",
+     "concept": "minimum_instance_count",
+     "citation": "sagemaker_instance_scaling",
+     "targets": {
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Both are the fewest instances kept while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile minimum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.minReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the fewest instances kept while scaling.",
+       "target_minimum": 0,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ManagedInstanceScaling.MaxInstanceCount",
+     "concept": "maximum_instance_count",
+     "citation": "sagemaker_instance_scaling",
+     "targets": {
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Both are the most instances reached while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile maximum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.maxReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the most instances reached while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ManagedInstanceScaling.Status",
+     "concept": "managed_scaling_switch",
+     "citation": "sagemaker_instance_scaling",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "The target has no switch; scaling follows from the replica limits."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale setting",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.maxReplicas",
+       "citation": "kserve_api",
+       "note": "The target has no switch; scaling follows from the replica limits."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ManagedInstanceScaling.ScaleInPolicy",
+     "concept": "scale_in_policy",
+     "citation": "sagemaker_instance_scaling",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.autoScaling.behavior",
+       "citation": "kserve_api",
+       "note": "The target uses a different scaling behavior object."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].InitialVariantWeight",
+     "concept": "traffic_weight",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "trafficSplit",
+       "citation": "vertex_endpoint",
+       "note": "A relative weight must become a whole percentage that sums to 100."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "traffic",
+       "citation": "azure_endpoint",
+       "note": "A relative weight must become a percentage that sums to 100."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.canaryTrafficPercent",
+       "citation": "kserve_api",
+       "note": "A relative weight must become a canary percentage."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ContainerStartupHealthCheckTimeoutInSeconds",
+     "concept": "startup_timeout_seconds",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.startupProbe",
+       "citation": "vertex_container",
+       "note": "The timeout must be rebuilt from probe settings, which count differently."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "readiness_probe",
+       "citation": "azure_deployment",
+       "note": "The timeout must be rebuilt from probe settings, which count differently."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.startupProbe",
+       "citation": "kserve_api",
+       "note": "The timeout must be rebuilt from probe settings, which count differently."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ModelDataDownloadTimeoutInSeconds",
+     "concept": "model_download_timeout_seconds",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.deploymentTimeout",
+       "citation": "vertex_container",
+       "note": "The target limits the whole deployment, not only the download."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].VolumeSizeInGB",
+     "concept": "storage_volume_gigabytes",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_machine_spec",
+       "note": "The cited machine specification lists no storage volume size."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ServerlessConfig.MaxConcurrency",
+     "concept": "serverless_maximum_concurrency",
+     "citation": "sagemaker_serverless_config",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "request_settings.max_concurrent_requests_per_instance",
+       "citation": "azure_deployment",
+       "note": "The target limit is per instance, not for the whole endpoint."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.containerConcurrency",
+       "citation": "kserve_api",
+       "note": "The target limit is per copy, not for the whole endpoint."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ServerlessConfig.MemorySizeInMB",
+     "concept": "serverless_memory_megabytes",
+     "citation": "sagemaker_serverless_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+       "citation": "vertex_machine_spec",
+       "note": "Memory follows from the machine type."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "Memory follows from the virtual machine size."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "Memory is requested per container."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].ServerlessConfig.ProvisionedConcurrency",
+     "concept": "serverless_provisioned_concurrency",
+     "citation": "sagemaker_serverless_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Warm replicas approximate provisioned concurrency."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_count",
+       "citation": "azure_deployment",
+       "note": "Warm instances approximate provisioned concurrency."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.minReplicas",
+       "citation": "kserve_api",
+       "note": "Warm copies approximate provisioned concurrency."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].CapacityReservationConfig",
+     "concept": "capacity_reservation",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec.reservationAffinity",
+       "citation": "vertex_machine_spec",
+       "note": "Reservations are vendor objects and must be made again."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].AcceleratorPartitionLayouts",
+     "concept": "accelerator_partitioning",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec.gpuPartitionSize",
+       "citation": "vertex_machine_spec",
+       "note": "The target states one partition size, not a layout list."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].AcceleratorType",
+     "concept": "legacy_elastic_accelerator",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].CoreDumpConfig",
+     "concept": "core_dump_settings",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].EnableSSMAccess",
+     "concept": "remote_shell_access",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].InferenceAmiVersion",
+     "concept": "machine_image_version",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].InstancePools",
+     "concept": "instance_pools",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_dedicated_resources",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].RoutingConfig",
+     "concept": "request_routing_strategy",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ProductionVariants[].VariantInstanceProvisionTimeoutInSeconds",
+     "concept": "provisioning_timeout_seconds",
+     "citation": "sagemaker_production_variant",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_dedicated_resources",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "ShadowProductionVariants",
+     "concept": "shadow_variants",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited endpoint reference lists no traffic mirroring."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "mirror_traffic",
+       "citation": "azure_endpoint",
+       "note": "The target mirrors a percentage to one existing deployment."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited interface reference lists no traffic mirroring for an inference service."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.EnableCapture",
+     "concept": "data_capture_switch",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "predictRequestResponseLoggingConfig.enabled",
+       "citation": "vertex_endpoint",
+       "note": "Data goes to a different kind of store."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector.collections",
+       "citation": "azure_deployment",
+       "note": "Each collection is switched on separately."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger",
+       "citation": "kserve_api",
+       "note": "Logging sends events to an address."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.InitialSamplingPercentage",
+     "concept": "data_capture_sampling_fraction",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "predictRequestResponseLoggingConfig.samplingRate",
+       "citation": "vertex_endpoint",
+       "note": "A percentage becomes a fraction above 0 up to 1.",
+       "value_scale": 0.01,
+       "target_minimum": 0.01,
+       "target_maximum": 1
+      },
+      "azure": {
+       "verdict": "exact",
+       "target_path": "data_collector.sampling_rate",
+       "citation": "azure_deployment",
+       "note": "A percentage becomes a decimal rate.",
+       "value_scale": 0.01,
+       "target_minimum": 0,
+       "target_maximum": 1
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited logger specification lists no sampling setting."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.DestinationS3Uri",
+     "concept": "data_capture_destination",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "predictRequestResponseLoggingConfig.bigqueryDestination",
+       "citation": "vertex_endpoint",
+       "note": "The target writes to a BigQuery table, not object storage."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector.collections.<collection_name>.data.path",
+       "citation": "azure_deployment",
+       "note": "The target path is a datastore path."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger.storage",
+       "citation": "kserve_api",
+       "note": "Storage settings differ."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.CaptureOptions",
+     "concept": "data_capture_direction",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector.collections",
+       "citation": "azure_deployment",
+       "note": "Collections are named request and response."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger.mode",
+       "citation": "kserve_api",
+       "note": "The values are written differently."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.CaptureContentTypeHeader",
+     "concept": "data_capture_content_types",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "DataCaptureConfig.KmsKeyId",
+     "concept": "data_capture_encryption_key",
+     "citation": "sagemaker_data_capture",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "AsyncInferenceConfig",
+     "concept": "asynchronous_inference",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "ExplainerConfig",
+     "concept": "explanation_settings",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].explanationSpec",
+       "citation": "vertex_endpoint",
+       "note": "Explanation methods and settings differ."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.explainer",
+       "citation": "kserve_api",
+       "note": "The explainer is a separate service."
+      }
+     }
+    },
+    {
+     "path": "ExecutionRoleArn",
+     "concept": "runtime_identity",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].serviceAccount",
+       "citation": "vertex_endpoint",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "identity",
+       "citation": "azure_endpoint",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "KmsKeyId",
+     "concept": "storage_encryption_key",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "encryptionSpec",
+       "citation": "vertex_endpoint",
+       "note": "Keys belong to one vendor and protect different things."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "VpcConfig",
+     "concept": "private_network",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "privateServiceConnectConfig",
+       "citation": "vertex_endpoint",
+       "note": "Private networking is built differently."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "public_network_access",
+       "citation": "azure_endpoint",
+       "note": "Private networking is built differently."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "EnableNetworkIsolation",
+     "concept": "network_isolation",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "egress_public_network_access",
+       "citation": "azure_deployment",
+       "note": "The target limits outbound access in a different way."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "TracingConfig",
+     "concept": "request_tracing",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "app_insights_enabled",
+       "citation": "azure_deployment",
+       "note": "A different tracing system."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.tracing",
+       "citation": "kserve_api",
+       "note": "A different tracing system."
+      }
+     }
+    },
+    {
+     "path": "CrossRegionTrafficConfig",
+     "concept": "cross_region_traffic_cap",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "MetricsConfig",
+     "concept": "metrics_settings",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "Tags",
+     "concept": "tags",
+     "citation": "sagemaker_endpoint_config",
+     "targets": {
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "labels",
+       "citation": "vertex_endpoint",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "tags",
+       "citation": "azure_deployment",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.labels",
+       "citation": "kserve_api",
+       "note": "Label and tag rules differ between platforms."
+      }
+     }
+    }
+   ],
+   "ignored": [
+    {
+     "path": "EndpointConfigArn",
+     "reason": "Set by the service and returned when the configuration is read back.",
+     "citation": "sagemaker_describe_endpoint_config"
+    },
+    {
+     "path": "CreationTime",
+     "reason": "Set by the service and returned when the configuration is read back.",
+     "citation": "sagemaker_describe_endpoint_config"
+    }
+   ]
+  },
+  "vertex": {
+   "fields": [
+    {
+     "path": "displayName",
+     "concept": "endpoint_display_name",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "EndpointConfigName",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "description",
+     "concept": "description",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "description",
+       "citation": "azure_endpoint",
+       "note": "Length limits were not verified."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.annotations",
+       "citation": "kserve_api",
+       "note": "Only a free annotation can carry it."
+      }
+     }
+    },
+    {
+     "path": "labels",
+     "concept": "tags",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Tags",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "tags",
+       "citation": "azure_endpoint",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.labels",
+       "citation": "kserve_api",
+       "note": "Label and tag rules differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "trafficSplit",
+     "concept": "traffic_split",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InitialVariantWeight",
+       "citation": "sagemaker_production_variant",
+       "note": "Percentages become weights, and deployed model identifiers become variant names."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "traffic",
+       "citation": "azure_endpoint",
+       "note": "Percentages carry over, but the keys must become deployment names."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.canaryTrafficPercent",
+       "citation": "kserve_api",
+       "note": "The target splits between a candidate and the last ready revision."
+      }
+     }
+    },
+    {
+     "path": "encryptionSpec",
+     "concept": "storage_encryption_key",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "KmsKeyId",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Keys belong to one vendor and protect different things."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "network",
+     "concept": "private_network",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "VpcConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Private networking is built differently."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "public_network_access",
+       "citation": "azure_endpoint",
+       "note": "Private networking is built differently."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "privateServiceConnectConfig",
+     "concept": "private_network",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "VpcConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Private networking is built differently."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "public_network_access",
+       "citation": "azure_endpoint",
+       "note": "Private networking is built differently."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "predictRequestResponseLoggingConfig.enabled",
+     "concept": "data_capture_switch",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "DataCaptureConfig.EnableCapture",
+       "citation": "sagemaker_data_capture",
+       "note": "Data goes to a different kind of store."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector.collections",
+       "citation": "azure_deployment",
+       "note": "Each collection is switched on separately."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger",
+       "citation": "kserve_api",
+       "note": "Logging sends events to an address."
+      }
+     }
+    },
+    {
+     "path": "predictRequestResponseLoggingConfig.samplingRate",
+     "concept": "data_capture_sampling_fraction",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "DataCaptureConfig.InitialSamplingPercentage",
+       "citation": "sagemaker_data_capture",
+       "note": "A fraction becomes a whole percentage.",
+       "value_scale": 100,
+       "target_minimum": 0,
+       "target_maximum": 100,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "exact",
+       "target_path": "data_collector.sampling_rate",
+       "citation": "azure_deployment",
+       "note": "Both are decimal rates.",
+       "target_minimum": 0,
+       "target_maximum": 1
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited logger specification lists no sampling setting."
+      }
+     }
+    },
+    {
+     "path": "predictRequestResponseLoggingConfig.bigqueryDestination",
+     "concept": "data_capture_destination",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "DataCaptureConfig.DestinationS3Uri",
+       "citation": "sagemaker_data_capture",
+       "note": "The target writes to object storage."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector.collections.<collection_name>.data.path",
+       "citation": "azure_deployment",
+       "note": "The target path is a datastore path."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "dedicatedEndpointEnabled",
+     "concept": "dedicated_endpoint_address",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "clientConnectionConfig.inferenceTimeout",
+     "concept": "request_timeout",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "request_settings.request_timeout_ms",
+       "citation": "azure_deployment",
+       "note": "The unit changes, the scope changes to one deployment, and the target has a maximum."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.timeout",
+       "citation": "kserve_api",
+       "note": "The target uses whole seconds per component."
+      }
+     }
+    },
+    {
+     "path": "genAiAdvancedFeaturesConfig",
+     "concept": "generative_features",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].id",
+     "concept": "deployed_model_identifier",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].VariantName",
+       "citation": "sagemaker_production_variant",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_deployment",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].model",
+     "concept": "model_reference",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].ModelName",
+       "citation": "sagemaker_production_variant",
+       "note": "The model must be created again."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "model",
+       "citation": "azure_deployment",
+       "note": "The model must be registered again."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.storageUri",
+       "citation": "kserve_api",
+       "note": "The reference must become a storage location."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].displayName",
+     "concept": "variant_name",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].VariantName",
+       "citation": "sagemaker_production_variant",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_deployment",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].serviceAccount",
+     "concept": "runtime_identity",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ExecutionRoleArn",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "identity",
+       "citation": "azure_endpoint",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].explanationSpec",
+     "concept": "explanation_settings",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ExplainerConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Explanation methods differ."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.explainer",
+       "citation": "kserve_api",
+       "note": "The explainer is a separate service."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].disableExplanations",
+     "concept": "explanations_disabled",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].disableContainerLogging",
+     "concept": "container_logging_disabled",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].enableAccessLogging",
+     "concept": "access_logging_enabled",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].fasterDeploymentConfig",
+     "concept": "faster_deployment",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].speculativeDecodingSpec",
+     "concept": "speculative_decoding",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].checkpointId",
+     "concept": "model_checkpoint",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].sharedResources",
+     "concept": "shared_resource_pool",
+     "citation": "vertex_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+     "concept": "instance_type",
+     "citation": "vertex_machine_spec",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InstanceType",
+       "citation": "sagemaker_production_variant",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "A machine type must become resource requests."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.machineSpec.acceleratorType",
+     "concept": "accelerator_type",
+     "citation": "vertex_machine_spec",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InstanceType",
+       "citation": "sagemaker_production_variant",
+       "note": "The accelerator is implied by the instance type."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "The accelerator is implied by the virtual machine size."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "An accelerator becomes a resource request."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.machineSpec.acceleratorCount",
+     "concept": "accelerator_count",
+     "citation": "vertex_machine_spec",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InstanceType",
+       "citation": "sagemaker_production_variant",
+       "note": "The accelerator is implied by the instance type."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "The accelerator is implied by the virtual machine size."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "An accelerator becomes a resource request."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.minReplicaCount",
+     "concept": "minimum_instance_count",
+     "citation": "vertex_dedicated_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MinInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the fewest instances kept while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 0,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile minimum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.minReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the fewest instances kept while scaling.",
+       "target_minimum": 0,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.maxReplicaCount",
+     "concept": "maximum_instance_count",
+     "citation": "vertex_dedicated_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MaxInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the most instances reached while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile maximum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.maxReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the most instances reached while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].automaticResources.minReplicaCount",
+     "concept": "minimum_instance_count",
+     "citation": "vertex_automatic_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MinInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the fewest instances kept while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 0,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile minimum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.minReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the fewest instances kept while scaling.",
+       "target_minimum": 0,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].automaticResources.maxReplicaCount",
+     "concept": "maximum_instance_count",
+     "citation": "vertex_automatic_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MaxInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the most instances reached while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile maximum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.maxReplicas",
+       "citation": "kserve_api",
+       "note": "Both are the most instances reached while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.requiredReplicaCount",
+     "concept": "required_replica_count",
+     "citation": "vertex_dedicated_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.autoscalingMetricSpecs",
+     "concept": "scaling_metric_target",
+     "citation": "vertex_dedicated_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale rules",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.autoScaling.metrics",
+       "citation": "kserve_api",
+       "note": "Metric names and meanings differ."
+      }
+     }
+    },
+    {
+     "path": "deployedModels[].dedicatedResources.spot",
+     "concept": "spot_instances",
+     "citation": "vertex_dedicated_resources",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_production_variant",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    }
+   ],
+   "ignored": [
+    {
+     "path": "name",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "createTime",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "updateTime",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "etag",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "dedicatedEndpointDns",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "modelDeploymentMonitoringJob",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "satisfiesPzs",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "satisfiesPzi",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "deployedModels[].createTime",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "deployedModels[].modelVersionId",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "deployedModels[].privateEndpoints",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    },
+    {
+     "path": "deployedModels[].status",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "vertex_endpoint"
+    }
+   ]
+  },
+  "azure": {
+   "fields": [
+    {
+     "path": "name",
+     "concept": "endpoint_or_deployment_name",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "EndpointConfigName",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "displayName",
+       "citation": "vertex_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "endpoint_name",
+     "concept": "endpoint_reference",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "EndpointConfigName",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "displayName",
+       "citation": "vertex_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.name",
+       "citation": "kserve_api",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "description",
+     "concept": "description",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "description",
+       "citation": "vertex_endpoint",
+       "note": "Length limits were not verified."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.annotations",
+       "citation": "kserve_api",
+       "note": "Only a free annotation can carry it."
+      }
+     }
+    },
+    {
+     "path": "tags",
+     "concept": "tags",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Tags",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "labels",
+       "citation": "vertex_endpoint",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "metadata.labels",
+       "citation": "kserve_api",
+       "note": "Label and tag rules differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "auth_mode",
+     "concept": "authentication_mode",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "identity",
+     "concept": "runtime_identity",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ExecutionRoleArn",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].serviceAccount",
+       "citation": "vertex_endpoint",
+       "note": "Identities and permissions must be created again by hand."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "traffic",
+     "concept": "traffic_split",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InitialVariantWeight",
+       "citation": "sagemaker_production_variant",
+       "note": "Percentages become weights keyed by variant name."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "trafficSplit",
+       "citation": "vertex_endpoint",
+       "note": "Percentages must be whole numbers keyed by deployed model identifier."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.canaryTrafficPercent",
+       "citation": "kserve_api",
+       "note": "The target splits between a candidate and the last ready revision."
+      }
+     }
+    },
+    {
+     "path": "mirror_traffic",
+     "concept": "traffic_mirroring",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ShadowProductionVariants",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Shadow variants replicate traffic under different limits."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited endpoint reference lists no traffic mirroring."
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited interface reference lists no traffic mirroring for an inference service."
+      }
+     }
+    },
+    {
+     "path": "public_network_access",
+     "concept": "private_network",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "VpcConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Private networking is built differently."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "privateServiceConnectConfig",
+       "citation": "vertex_endpoint",
+       "note": "Private networking is built differently."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "compute",
+     "concept": "compute_target",
+     "citation": "azure_endpoint",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "model",
+     "concept": "model_reference",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].ModelName",
+       "citation": "sagemaker_production_variant",
+       "note": "The model must be created again."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].model",
+       "citation": "vertex_endpoint",
+       "note": "The model must be registered again."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.storageUri",
+       "citation": "kserve_api",
+       "note": "The reference must become a storage location."
+      }
+     }
+    },
+    {
+     "path": "model_mount_path",
+     "concept": "model_mount_path",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "code_configuration",
+     "concept": "scoring_code",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "environment",
+     "concept": "software_environment",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Image",
+       "citation": "sagemaker_container",
+       "note": "The environment must become a container image on the model object."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.imageUri",
+       "citation": "vertex_container",
+       "note": "The environment must become a container image."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.image",
+       "citation": "kserve_api",
+       "note": "The environment must become a container image."
+      }
+     }
+    },
+    {
+     "path": "environment_variables",
+     "concept": "environment_variables",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Environment",
+       "citation": "sagemaker_container",
+       "note": "Environment variables belong to the model object, not to the endpoint, and have their own limits."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.env",
+       "citation": "vertex_container",
+       "note": "Environment variables belong to the model object, not to the endpoint, and have their own limits."
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.model.env",
+       "citation": "kserve_api",
+       "note": "Each name and text value becomes one list entry."
+      }
+     },
+     "sensitive": true
+    },
+    {
+     "path": "instance_type",
+     "concept": "instance_type",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InstanceType",
+       "citation": "sagemaker_production_variant",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+       "citation": "vertex_machine_spec",
+       "note": "Machine type names belong to one vendor, so a new type must be chosen by hand."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.resources",
+       "citation": "kserve_api",
+       "note": "A virtual machine size must become resource requests."
+      }
+     }
+    },
+    {
+     "path": "instance_count",
+     "concept": "fixed_instance_count",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].InitialInstanceCount",
+       "citation": "sagemaker_production_variant",
+       "note": "Both state how many instances run at the start.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Set only the minimum; the maximum then defaults to it.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "kserve": {
+       "verdict": "exact",
+       "target_path": "spec.predictor.minReplicas and spec.predictor.maxReplicas",
+       "citation": "kserve_api",
+       "note": "Set both limits to the same count.",
+       "target_minimum": 1,
+       "target_integer": true
+      }
+     }
+    },
+    {
+     "path": "app_insights_enabled",
+     "concept": "request_tracing",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "TracingConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "A different tracing system."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.tracing",
+       "citation": "kserve_api",
+       "note": "A different tracing system."
+      }
+     }
+    },
+    {
+     "path": "scale_settings",
+     "concept": "scale_settings",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "data_collector.sampling_rate",
+     "concept": "data_capture_sampling_fraction",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "DataCaptureConfig.InitialSamplingPercentage",
+       "citation": "sagemaker_data_capture",
+       "note": "A decimal rate becomes a whole percentage.",
+       "value_scale": 100,
+       "target_minimum": 0,
+       "target_maximum": 100,
+       "target_integer": true
+      },
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "predictRequestResponseLoggingConfig.samplingRate",
+       "citation": "vertex_endpoint",
+       "note": "Both are fractions, and the target excludes zero.",
+       "target_minimum": 1e-06,
+       "target_maximum": 1
+      },
+      "kserve": {
+       "verdict": "none",
+       "citation": "kserve_api",
+       "note": "The cited logger specification lists no sampling setting."
+      }
+     }
+    },
+    {
+     "path": "data_collector.rolling_rate",
+     "concept": "data_capture_partitioning",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_data_capture",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger.batchInterval",
+       "citation": "kserve_api",
+       "note": "Batching time is not the same as partitioning."
+      }
+     }
+    },
+    {
+     "path": "data_collector.collections",
+     "concept": "data_capture_collections",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "DataCaptureConfig.CaptureOptions",
+       "citation": "sagemaker_data_capture",
+       "note": "Only input and output can be chosen."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "predictRequestResponseLoggingConfig",
+       "citation": "vertex_endpoint",
+       "note": "No named collections."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.logger.mode",
+       "citation": "kserve_api",
+       "note": "No named collections."
+      }
+     }
+    },
+    {
+     "path": "request_settings.request_timeout_ms",
+     "concept": "request_timeout",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "clientConnectionConfig.inferenceTimeout",
+       "citation": "vertex_endpoint",
+       "note": "The unit changes and the scope widens to the endpoint."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.timeout",
+       "citation": "kserve_api",
+       "note": "The target uses whole seconds."
+      }
+     }
+    },
+    {
+     "path": "request_settings.max_concurrent_requests_per_instance",
+     "concept": "concurrency_per_instance",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].ServerlessConfig.MaxConcurrency",
+       "citation": "sagemaker_serverless_config",
+       "note": "Only serverless variants state a concurrency, and for the whole endpoint."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_dedicated_resources",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.containerConcurrency",
+       "citation": "kserve_api",
+       "note": "The target limit is per container, not per machine."
+      }
+     }
+    },
+    {
+     "path": "request_settings.max_queue_wait_ms",
+     "concept": "queue_wait_limit",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "liveness_probe",
+     "concept": "liveness_probe",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_production_variant",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.livenessProbe",
+       "citation": "vertex_container",
+       "note": "Probe settings have different names and defaults."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.livenessProbe",
+       "citation": "kserve_api",
+       "note": "Probe settings have different names and defaults."
+      }
+     }
+    },
+    {
+     "path": "readiness_probe",
+     "concept": "readiness_probe",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].ContainerStartupHealthCheckTimeoutInSeconds",
+       "citation": "sagemaker_production_variant",
+       "note": "Only one timeout exists."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.healthProbe",
+       "citation": "vertex_container",
+       "note": "Probe settings have different names and defaults."
+      },
+      "kserve": {
+       "verdict": "approximate",
+       "target_path": "spec.predictor.model.readinessProbe",
+       "citation": "kserve_api",
+       "note": "Probe settings have different names and defaults."
+      }
+     }
+    },
+    {
+     "path": "egress_public_network_access",
+     "concept": "network_isolation",
+     "citation": "azure_deployment",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "EnableNetworkIsolation",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Isolation also blocks inbound calls from the container."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "kserve": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    }
+   ],
+   "ignored": [
+    {
+     "path": "$schema",
+     "reason": "Names the file format and configures nothing.",
+     "citation": "azure_deployment"
+    }
+   ]
+  },
+  "kserve": {
+   "fields": [
+    {
+     "path": "metadata.name",
+     "concept": "endpoint_display_name",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "EndpointConfigName",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "displayName",
+       "citation": "vertex_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "name",
+       "citation": "azure_endpoint",
+       "note": "Both name the thing, but naming rules and uniqueness differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "metadata.namespace",
+     "concept": "cluster_namespace",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "metadata.labels",
+     "concept": "tags",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Tags",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "labels",
+       "citation": "vertex_endpoint",
+       "note": "Label and tag rules differ between platforms."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "tags",
+       "citation": "azure_endpoint",
+       "note": "Label and tag rules differ between platforms."
+      }
+     }
+    },
+    {
+     "path": "metadata.annotations",
+     "concept": "annotations",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.minReplicas",
+     "concept": "minimum_instance_count",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MinInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the fewest instances kept while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 0,
+       "target_integer": true
+      },
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Both are the fewest instances kept while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile minimum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.maxReplicas",
+     "concept": "maximum_instance_count",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "exact",
+       "target_path": "ProductionVariants[].ManagedInstanceScaling.MaxInstanceCount",
+       "citation": "sagemaker_instance_scaling",
+       "note": "Both are the most instances reached while scaling. Managed instance scaling must be enabled for this value to apply.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "vertex": {
+       "verdict": "exact",
+       "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+       "citation": "vertex_dedicated_resources",
+       "note": "Both are the most instances reached while scaling.",
+       "target_minimum": 1,
+       "target_integer": true
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale profile maximum capacity",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.containerConcurrency",
+     "concept": "concurrency_per_instance",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].ServerlessConfig.MaxConcurrency",
+       "citation": "sagemaker_serverless_config",
+       "note": "Only serverless variants state a concurrency, and for the whole endpoint."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_dedicated_resources",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "request_settings.max_concurrent_requests_per_instance",
+       "citation": "azure_deployment",
+       "note": "The target limit is per machine, not per container."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.timeout",
+     "concept": "request_timeout",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "clientConnectionConfig.inferenceTimeout",
+       "citation": "vertex_endpoint",
+       "note": "The scope widens to the endpoint."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "request_settings.request_timeout_ms",
+       "citation": "azure_deployment",
+       "note": "The unit changes and the target has a maximum."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.canaryTrafficPercent",
+     "concept": "traffic_split",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InitialVariantWeight",
+       "citation": "sagemaker_production_variant",
+       "note": "A canary becomes a second variant."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "trafficSplit",
+       "citation": "vertex_endpoint",
+       "note": "A canary becomes a second deployed model."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "traffic",
+       "citation": "azure_endpoint",
+       "note": "A canary becomes a second deployment."
+      }
+     }
+    },
+    {
+     "path": "spec.canary",
+     "concept": "canary_variants",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Each canary becomes a variant."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels",
+       "citation": "vertex_endpoint",
+       "note": "Each canary becomes a deployed model."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "traffic",
+       "citation": "azure_endpoint",
+       "note": "Each canary becomes a deployment."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.scaleMetric",
+     "concept": "scaling_metric",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.autoscalingMetricSpecs",
+       "citation": "vertex_dedicated_resources",
+       "note": "Metric names and meanings differ."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale rules",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.scaleTarget",
+     "concept": "scaling_metric_target",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.autoscalingMetricSpecs",
+       "citation": "vertex_dedicated_resources",
+       "note": "The target is a percentage of a resource."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale rules",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.scaleMetricType",
+     "concept": "scaling_metric_type",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.autoScaling",
+     "concept": "scaling_policy",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "autoscale rules",
+       "citation": "azure_autoscale",
+       "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.deploymentStrategy",
+     "concept": "deployment_strategy",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.logger",
+     "concept": "data_capture_settings",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "DataCaptureConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Logging goes to storage, not to an address."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "predictRequestResponseLoggingConfig",
+       "citation": "vertex_endpoint",
+       "note": "Logging goes to a BigQuery table."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "data_collector",
+       "citation": "azure_deployment",
+       "note": "Collection writes to a datastore."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.batcher",
+     "concept": "request_batching",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "none",
+       "citation": "sagemaker_endpoint_config",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "vertex": {
+       "verdict": "none",
+       "citation": "vertex_endpoint",
+       "note": "The cited reference page lists no counterpart."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.labels",
+     "concept": "pod_labels",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.annotations",
+     "concept": "pod_annotations",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.modelFormat",
+     "concept": "model_format",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Image",
+       "citation": "sagemaker_container",
+       "note": "The format is implied by the chosen container image."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.imageUri",
+       "citation": "vertex_container",
+       "note": "The format is implied by the chosen container image."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "environment",
+       "citation": "azure_deployment",
+       "note": "The format is implied by the environment."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.runtime",
+     "concept": "serving_runtime",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Image",
+       "citation": "sagemaker_container",
+       "note": "A runtime becomes a container image."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.imageUri",
+       "citation": "vertex_container",
+       "note": "A runtime becomes a container image."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "environment",
+       "citation": "azure_deployment",
+       "note": "A runtime becomes an environment."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.runtimeVersion",
+     "concept": "serving_runtime_version",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Image",
+       "citation": "sagemaker_container",
+       "note": "The version becomes part of the image address."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.imageUri",
+       "citation": "vertex_container",
+       "note": "The version becomes part of the image address."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "environment",
+       "citation": "azure_deployment",
+       "note": "The version becomes part of the environment."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.storageUri",
+     "concept": "model_reference",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ModelDataUrl",
+       "citation": "sagemaker_container",
+       "note": "The files must be moved and packaged."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].model",
+       "citation": "vertex_endpoint",
+       "note": "The files must be registered as a model."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "model",
+       "citation": "azure_deployment",
+       "note": "The files must be registered as a model."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.resources",
+     "concept": "compute_resources",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ProductionVariants[].InstanceType",
+       "citation": "sagemaker_production_variant",
+       "note": "Requests must become a whole instance type."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].dedicatedResources.machineSpec",
+       "citation": "vertex_machine_spec",
+       "note": "Requests must become a whole machine type."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "instance_type",
+       "citation": "azure_deployment",
+       "note": "Requests must become a virtual machine size."
+      }
+     }
+    },
+    {
+     "path": "spec.predictor.model.env",
+     "concept": "environment_variables",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "Environment",
+       "citation": "sagemaker_container",
+       "note": "Environment variables belong to the model object, not to the endpoint, and have their own limits."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "containerSpec.env",
+       "citation": "vertex_container",
+       "note": "Environment variables belong to the model object, not to the endpoint, and have their own limits."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "environment_variables",
+       "citation": "azure_deployment",
+       "note": "Entries that refer to cluster secrets have no plain text form."
+      }
+     },
+     "sensitive": true
+    },
+    {
+     "path": "spec.explainer",
+     "concept": "explanation_settings",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "ExplainerConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "Explanation methods differ."
+      },
+      "vertex": {
+       "verdict": "approximate",
+       "target_path": "deployedModels[].explanationSpec",
+       "citation": "vertex_endpoint",
+       "note": "Explanation methods differ."
+      },
+      "azure": {
+       "verdict": "none",
+       "citation": "azure_deployment",
+       "note": "The cited reference page lists no counterpart."
+      }
+     }
+    },
+    {
+     "path": "spec.transformer",
+     "concept": "request_transformer",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "code_configuration.scoring_script",
+       "citation": "azure_deployment",
+       "note": "The processing must be written into the scoring code."
+      }
+     }
+    },
+    {
+     "path": "spec.tracing",
+     "concept": "request_tracing",
+     "citation": "kserve_api",
+     "targets": {
+      "sagemaker": {
+       "verdict": "approximate",
+       "target_path": "TracingConfig",
+       "citation": "sagemaker_endpoint_config",
+       "note": "A different tracing system."
+      },
+      "vertex": {
+       "verdict": "unknown",
+       "note": "No mapping has been verified for this field."
+      },
+      "azure": {
+       "verdict": "approximate",
+       "target_path": "app_insights_enabled",
+       "citation": "azure_deployment",
+       "note": "A different tracing system."
+      }
+     }
+    }
+   ],
+   "ignored": [
+    {
+     "path": "apiVersion",
+     "reason": "Names the file format and configures nothing.",
+     "citation": "kserve_api"
+    },
+    {
+     "path": "kind",
+     "reason": "Names the file format and configures nothing.",
+     "citation": "kserve_api"
+    },
+    {
+     "path": "metadata.uid",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "metadata.resourceVersion",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "metadata.generation",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "metadata.creationTimestamp",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "metadata.managedFields",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "metadata.selfLink",
+     "reason": "Kept by the cluster and not a choice to carry over.",
+     "citation": "kubernetes_object_metadata"
+    },
+    {
+     "path": "status",
+     "reason": "Set by the service and not a choice to carry over.",
+     "citation": "kserve_api"
+    }
+   ]
+  }
+ }
+}

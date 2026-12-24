@@ -1,0 +1,33 @@
+Repository: serving-config-portability-report - Version 2 - 2026-12-24
+
+DEMONSTRATION
+
+These commands were run on 2026-12-24 with the release build.
+
+A SAGEMAKER CONFIGURATION AGAINST KSERVE
+
+serving_config_portability_report report --input conformance/inputs/sagemaker_endpoint.json --source_platform sagemaker --target_platform kserve --output_format text
+
+The first two lines printed were:
+
+sagemaker to kserve, mapping 1.0.0 dated 2026-12-24
+
+exact 2, approximate 15, none 1, unknown 0, unmapped 0, ignored 0
+
+The exit code is 1.
+
+AN UNKNOWN SETTING AND A VALUE OUT OF RANGE
+
+A file holding a minimum instance count of zero and an invented setting, reported against Vertex AI, printed:
+
+sagemaker to vertex, mapping 1.0.0 dated 2026-12-24
+
+exact 0, approximate 0, none 1, unknown 0, unmapped 1, ignored 0
+
+The exit code is 2.
+
+A TABLE WITHOUT A CITATION
+
+serving_config_portability_report validate --mapping conformance/inputs/table_without_a_citation.json
+
+The program refused the table and ended with exit code 2.

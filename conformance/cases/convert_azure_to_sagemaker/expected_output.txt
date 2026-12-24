@@ -1,0 +1,99 @@
+{
+  "losses": [
+    {
+      "concept": "endpoint_reference",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "endpoint_name",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html",
+      "target_path": "EndpointConfigName",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "environment_variables",
+      "note": "Environment variables belong to the model object, not to the endpoint, and have their own limits.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "environment_variables",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ContainerDefinition.html",
+      "target_path": "Environment",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "instance_type",
+      "note": "Machine type names belong to one vendor, so a new type must be chosen by hand.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "instance_type",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "target_path": "ProductionVariants[].InstanceType",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "endpoint_or_deployment_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online?view=azureml-api-2",
+      "source_path": "name",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html",
+      "target_path": "EndpointConfigName",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "request_timeout",
+      "note": "The cited reference page lists no counterpart.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "request_settings.request_timeout_ms",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html",
+      "target_path": null,
+      "unmapped": false,
+      "verdict": "none"
+    }
+  ],
+  "neutral": {
+    "fields": [
+      {
+        "concept": "data_capture_sampling_fraction",
+        "source_path": "data_collector.sampling_rate",
+        "value": 0.5
+      },
+      {
+        "concept": "endpoint_reference",
+        "source_path": "endpoint_name",
+        "value": "scoring"
+      },
+      {
+        "concept": "environment_variables",
+        "source_path": "environment_variables",
+        "value": {
+          "LOG_LEVEL": "(hidden)"
+        }
+      },
+      {
+        "concept": "fixed_instance_count",
+        "source_path": "instance_count",
+        "value": 3
+      },
+      {
+        "concept": "instance_type",
+        "source_path": "instance_type",
+        "value": "Standard_DS3_v2"
+      },
+      {
+        "concept": "endpoint_or_deployment_name",
+        "source_path": "name",
+        "value": "blue"
+      },
+      {
+        "concept": "request_timeout",
+        "source_path": "request_settings.request_timeout_ms",
+        "value": 5000
+      }
+    ],
+    "mapping_date": "2026-12-24",
+    "mapping_version": "1.0.0",
+    "neutral_format_version": "1",
+    "source_platform": "azure"
+  }
+}

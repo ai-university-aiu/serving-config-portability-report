@@ -1,0 +1,4 @@
+spec:
+  predictor:
+    minReplicas: 2
+    maxReplicas: 4

@@ -1,0 +1,129 @@
+Repository: serving-config-portability-report - Version 2 - 2026-12-24
+
+SPECIFICATION
+
+This is the Product Requirements Document of serving_config_portability_report.
+
+Changed in this version, after flaws found while coding: service-set fields are ignored and listed, empty containers are listed, environment variables nested inside larger fields are hidden, and the counts of unknown and unmapped fields are kept apart.
+
+Every requirement traces to the essence and principles of the Definition document.
+
+TERMS
+
+A platform is one of sagemaker, vertex, azure, or kserve.
+
+A mapping table is the JSON file that says, for each source field, what each other platform offers.
+
+JSON means JavaScript Object Notation, and YAML means YAML Ain't Markup Language; both are plain text data formats.
+
+A schema is a machine-checkable description of what a file must contain.
+
+A Uniform Resource Locator (URL) is a web address.
+
+THE FOUR VERDICTS
+
+• exact - the cited pages show a counterpart with the same meaning and unit, and the value lies inside any documented range.
+
+• approximate - a documented counterpart exists, but the cited pages do not show that every value carries over with the same meaning.
+
+• none - the cited target reference page lists no counterpart, or the value lies outside the documented range of the counterpart.
+
+• unknown - no verified mapping exists.
+
+COMMANDS
+
+• convert --input FILE --source_platform P --target_platform Q prints the neutral description and the loss list.
+
+• report --input FILE --source_platform P --target_platform Q prints the loss report, and writes it to --report_file when given.
+
+• validate --mapping FILE checks a mapping table.
+
+FUNCTIONAL REQUIREMENTS
+
+Each is marked Must unless said otherwise.
+
+• Read JSON and YAML input, refusing repeated keys.
+
+• Refuse YAML anchors, aliases, tags on values that change their type, several documents, and keys that are not text.
+
+• Report every input field exactly once, as a mapped field, an ignored format marker or output-only field, or an unmapped field.
+
+• Give an unmapped field the verdict unknown and count it apart from mapped fields whose verdict is unknown.
+
+• List an empty container on a known path as ignored.
+
+• List fields that the service or cluster sets itself, such as a creation time, as ignored, each with a citation.
+
+• Compare paths key by key, so that a key containing a dot cannot pose as a nested field.
+
+• Refuse an input with no recognised field, so that an empty file never passes.
+
+• Refuse a source platform equal to the target platform.
+
+• Refuse a mapping table in which any source field or any verdict other than unknown lacks a citation that names a listed source with a URL and the date it was opened.
+
+• Require each mapping entry to state a verdict for all three other platforms.
+
+• Downgrade a verdict to none when a number lies outside the documented minimum or maximum of the counterpart, after any stated unit scale.
+
+• Downgrade to approximate when a range is stated and the value is not a number.
+
+• Use a built-in mapping table, replaceable with --mapping.
+
+• Hide the values of environment variables in the neutral description, including those nested inside a larger field, unless --show_environment_values is given (Should).
+
+• Refuse a --report_file that is the input or the mapping table.
+
+• Never print input values in the loss report.
+
+• Print text output with --output_format text (Should).
+
+• Read and write local paths always, and gs://, s3://, and abfss:// locations when built with the cloud_storage feature.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+• Input files are limited to 1048576 bytes by default, changeable with --maximum_input_bytes.
+
+• Nesting is limited to 64 levels and a document to 20000 values.
+
+• Output is byte for byte repeatable.
+
+• The default build makes no network connection.
+
+EXIT CODES
+
+• 0 every field is exact, or the mapping table is valid.
+
+• 1 at least one field is approximate, none, or unknown in the table.
+
+• 2 configuration or schema error, including at least one unmapped field.
+
+• 3 unreadable input or location, or an output that cannot be written.
+
+• 4 internal error.
+
+When a run has unmapped fields, the report is still written in full before exit code 2.
+
+NEUTRAL DESCRIPTION
+
+It names the format version, source platform, mapping version, and mapping date, and lists each mapped field with its concept, source path, and value.
+
+A concept is a platform-free name such as maximum_replica_count.
+
+ACCEPTANCE CRITERIA
+
+Each requirement has at least one test, and the conformance cases replay byte for byte.
+
+OUT OF SCOPE FOR VERSION 0.1.0
+
+Writing target files, listing settings the target requires that the source lacks, the Representational State Transfer (REST) service, and the client libraries for other languages.
+
+OPEN QUESTIONS FOR THE OWNER, WITH THE DEFAULT TAKEN
+
+• The proposal says both that an unmapped field is marked none and that it is an exit code 2 error; the default is verdict unknown with exit code 2, because saying none would claim absence without evidence.
+
+• A fourth verdict, unknown, was added to the proposed three; the default is to keep it.
+
+• Environment variable values are hidden by default.
+
+• The mapping table covers a part of each platform; the default is to grow it only from opened pages.

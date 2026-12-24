@@ -1,0 +1,71 @@
+Naming What Will Not Carry Over: A Cited Portability Report for Model Serving Configurations
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+A model serving configuration states how a trained model is run: machine type, number of copies, traffic division, and data capture.
+
+Moving one between Amazon SageMaker, Google Cloud Vertex AI, Azure Machine Learning, and the open source project KServe is often done by hand, and a setting with no counterpart can be dropped without notice.
+
+This paper announces serving_config_portability_report, a small open source command line program that reads one configuration and states for every field whether another platform has an exact, approximate, no, or unknown counterpart, with a documentation citation for every claim that is not unknown.
+
+THE PROBLEM
+
+The platforms name different things differently, use different units, and accept different ranges.
+
+A minimum of zero copies, for example, is documented as allowed by KServe, while the Vertex AI reference for dedicated resources requires at least one.
+
+A search on 2026-12-24 found no free tool that reports such losses, at medium-low confidence, because vendor migration utilities and infrastructure-as-code tools were not all examined.
+
+HOW IT WORKS
+
+The program is a table lookup with no statistics and no model.
+
+A hand-made mapping table lists source fields, each with a concept name, a citation, and one verdict for each other platform.
+
+Each counterpart may state a unit factor and a documented range, and a value outside the range is reported as having no counterpart.
+
+Field paths are compared key by key, so that a key containing a dot cannot pose as a nested field.
+
+A field that the table does not list is reported as unknown, counted, and ends the run with a failing exit code.
+
+The table is refused when any claim lacks a citation to a listed page with the date it was opened.
+
+Input is read strictly: repeated keys, YAML anchors, aliases, tags, and multiple documents are refused, and size, depth, and value count are limited.
+
+WHAT WAS BUILT AND MEASURED
+
+The program is written in Rust and licensed under Apache-2.0.
+
+The mapping table, version 1.0.0, holds 133 source fields and 399 target verdicts: 27 exact, 205 approximate, 63 none, and 104 unknown, citing 17 pages.
+
+On one Linux machine the default test run had 33 tests and the run with all features and local storage emulators had 40, all passing.
+
+These are small tests on hand-written example files, not a study of real migrations.
+
+The tests show that the program applies its table as described; they do not show that each verdict in the table is right.
+
+WHAT THE FIGURES SAY
+
+Only 27 of the 399 verdicts are exact, and 104 record that no mapping was verified.
+
+These figures describe this table and the pages read for it, not the platforms as a whole.
+
+WHAT THE TOOL DOES NOT DO
+
+It does not deploy, change cloud resources, or write a target configuration.
+
+It does not translate pipelines, roles, or model files.
+
+It does not list settings that the target requires and the source lacks.
+
+A report with every field exact does not prove that the target will behave the same.
+
+Cloud storage was tested only against emulators, and writing to Google Cloud Storage is untested.
+
+AVAILABILITY
+
+The source code, mapping table, and documents are at https://github.com/ai-university-aiu/serving-config-portability-report.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

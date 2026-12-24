@@ -1,0 +1,9 @@
+report
+--input
+conformance/inputs/vertex_endpoint.json
+--source_platform
+vertex
+--target_platform
+sagemaker
+--output_format
+text

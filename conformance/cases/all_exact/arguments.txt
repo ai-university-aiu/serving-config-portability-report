@@ -1,0 +1,7 @@
+report
+--input
+conformance/inputs/exact_limits.yaml
+--source_platform
+kserve
+--target_platform
+vertex

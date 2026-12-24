@@ -1,0 +1,41 @@
+{
+  "exact_fields": [],
+  "exit_code": 2,
+  "fields_total": 2,
+  "ignored_fields": [],
+  "losses": [
+    {
+      "concept": null,
+      "note": "The mapping table does not list this field.",
+      "source_citation_url": null,
+      "source_path": "a_setting_from_the_future",
+      "target_citation_url": null,
+      "target_path": null,
+      "unmapped": true,
+      "verdict": "unknown"
+    },
+    {
+      "concept": "instance_type",
+      "note": "Machine type names belong to one vendor, so a new type must be chosen by hand.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "instance_type",
+      "target_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "target_path": "ProductionVariants[].InstanceType",
+      "unmapped": false,
+      "verdict": "approximate"
+    }
+  ],
+  "mapping_date": "2026-12-24",
+  "mapping_version": "1.0.0",
+  "report_format_version": "1",
+  "source_platform": "azure",
+  "summary": {
+    "approximate": 1,
+    "exact": 0,
+    "ignored": 0,
+    "none": 0,
+    "unknown": 0,
+    "unmapped": 1
+  },
+  "target_platform": "sagemaker"
+}

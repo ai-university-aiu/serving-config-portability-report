@@ -1,0 +1,18 @@
+sagemaker to kserve, mapping 1.0.0 dated 2026-12-24
+exact 2, approximate 15, none 1, unknown 0, unmapped 0, ignored 0
+approximate: DataCaptureConfig.CaptureOptions -> spec.predictor.logger.mode: The values are written differently.
+approximate: DataCaptureConfig.DestinationS3Uri -> spec.predictor.logger.storage: Storage settings differ.
+approximate: DataCaptureConfig.EnableCapture -> spec.predictor.logger: Logging sends events to an address.
+none: DataCaptureConfig.InitialSamplingPercentage -> -: The cited logger specification lists no sampling setting.
+approximate: EndpointConfigName -> metadata.name: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: ProductionVariants[0].InitialInstanceCount -> spec.predictor.minReplicas: The target states a minimum and a maximum, and no separate starting count.
+approximate: ProductionVariants[0].InitialVariantWeight -> spec.predictor.canaryTrafficPercent: A relative weight must become a canary percentage.
+approximate: ProductionVariants[0].InstanceType -> spec.predictor.model.resources: An instance type must become processor, memory, and accelerator requests.
+approximate: ProductionVariants[0].ModelName -> spec.predictor.model.storageUri: The reference must become a storage location plus a model format.
+approximate: ProductionVariants[0].VariantName -> metadata.name: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: ProductionVariants[1].InitialInstanceCount -> spec.predictor.minReplicas: The target states a minimum and a maximum, and no separate starting count.
+approximate: ProductionVariants[1].InitialVariantWeight -> spec.predictor.canaryTrafficPercent: A relative weight must become a canary percentage.
+approximate: ProductionVariants[1].InstanceType -> spec.predictor.model.resources: An instance type must become processor, memory, and accelerator requests.
+approximate: ProductionVariants[1].ManagedInstanceScaling.Status -> spec.predictor.maxReplicas: The target has no switch; scaling follows from the replica limits.
+approximate: ProductionVariants[1].ModelName -> spec.predictor.model.storageUri: The reference must become a storage location plus a model format.
+approximate: ProductionVariants[1].VariantName -> metadata.name: Both name the thing, but naming rules and uniqueness differ between platforms.

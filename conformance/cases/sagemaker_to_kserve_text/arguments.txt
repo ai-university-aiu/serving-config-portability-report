@@ -1,0 +1,9 @@
+report
+--input
+conformance/inputs/sagemaker_endpoint.json
+--source_platform
+sagemaker
+--target_platform
+kserve
+--output_format
+text

@@ -1,0 +1,7 @@
+report
+--input
+conformance/inputs/repeated_key.json
+--source_platform
+azure
+--target_platform
+vertex

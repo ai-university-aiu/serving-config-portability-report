@@ -1,0 +1,97 @@
+{
+  "exact_fields": [
+    {
+      "concept": "environment_variables",
+      "note": "Each name and text value becomes one list entry.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "environment_variables",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "spec.predictor.model.env",
+      "unmapped": false,
+      "verdict": "exact"
+    },
+    {
+      "concept": "fixed_instance_count",
+      "note": "Set both limits to the same count.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "instance_count",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "spec.predictor.minReplicas and spec.predictor.maxReplicas",
+      "unmapped": false,
+      "verdict": "exact"
+    }
+  ],
+  "exit_code": 1,
+  "fields_total": 8,
+  "ignored_fields": [
+    {
+      "reason": "Names the file format and configures nothing.",
+      "source_path": "$schema"
+    }
+  ],
+  "losses": [
+    {
+      "concept": "data_capture_sampling_fraction",
+      "note": "The cited logger specification lists no sampling setting.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "data_collector.sampling_rate",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": null,
+      "unmapped": false,
+      "verdict": "none"
+    },
+    {
+      "concept": "endpoint_reference",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "endpoint_name",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "metadata.name",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "instance_type",
+      "note": "A virtual machine size must become resource requests.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "instance_type",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "spec.predictor.model.resources",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "endpoint_or_deployment_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online?view=azureml-api-2",
+      "source_path": "name",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "metadata.name",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "request_timeout",
+      "note": "The target uses whole seconds.",
+      "source_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "source_path": "request_settings.request_timeout_ms",
+      "target_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "target_path": "spec.predictor.timeout",
+      "unmapped": false,
+      "verdict": "approximate"
+    }
+  ],
+  "mapping_date": "2026-12-24",
+  "mapping_version": "1.0.0",
+  "report_format_version": "1",
+  "source_platform": "azure",
+  "summary": {
+    "approximate": 4,
+    "exact": 2,
+    "ignored": 1,
+    "none": 1,
+    "unknown": 0,
+    "unmapped": 0
+  },
+  "target_platform": "kserve"
+}

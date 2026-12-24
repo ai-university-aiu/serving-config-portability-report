@@ -1,0 +1,7 @@
+kserve to azure, mapping 1.0.0 dated 2026-12-24
+exact 0, approximate 5, none 0, unknown 0, unmapped 0, ignored 2
+approximate: metadata.name -> name: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: spec.predictor.maxReplicas -> autoscale profile maximum capacity: Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.
+approximate: spec.predictor.minReplicas -> autoscale profile minimum capacity: Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.
+approximate: spec.predictor.model.modelFormat -> environment: The format is implied by the environment.
+approximate: spec.predictor.model.storageUri -> model: The files must be registered as a model.

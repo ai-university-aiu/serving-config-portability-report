@@ -1,0 +1,6 @@
+kserve to vertex, mapping 1.0.0 dated 2026-12-24
+exact 1, approximate 3, none 1, unknown 0, unmapped 0, ignored 2
+approximate: metadata.name -> displayName: Both name the thing, but naming rules and uniqueness differ between platforms.
+none: spec.predictor.minReplicas -> deployedModels[].dedicatedResources.minReplicaCount: Both are the fewest instances kept while scaling. The value lies outside the documented range of the target.
+approximate: spec.predictor.model.modelFormat -> containerSpec.imageUri: The format is implied by the chosen container image.
+approximate: spec.predictor.model.storageUri -> deployedModels[].model: The files must be registered as a model.

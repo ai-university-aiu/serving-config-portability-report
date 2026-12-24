@@ -1,0 +1,17 @@
+sagemaker to azure, mapping 1.0.0 dated 2026-12-24
+exact 3, approximate 15, none 0, unknown 0, unmapped 0, ignored 0
+approximate: DataCaptureConfig.CaptureOptions -> data_collector.collections: Collections are named request and response.
+approximate: DataCaptureConfig.DestinationS3Uri -> data_collector.collections.<collection_name>.data.path: The target path is a datastore path.
+approximate: DataCaptureConfig.EnableCapture -> data_collector.collections: Each collection is switched on separately.
+approximate: EndpointConfigName -> name: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: ProductionVariants[0].InitialVariantWeight -> traffic: A relative weight must become a percentage that sums to 100.
+approximate: ProductionVariants[0].InstanceType -> instance_type: Machine type names belong to one vendor, so a new type must be chosen by hand.
+approximate: ProductionVariants[0].ModelName -> model: The model must be registered again and referenced in the new form.
+approximate: ProductionVariants[0].VariantName -> name: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: ProductionVariants[1].InitialVariantWeight -> traffic: A relative weight must become a percentage that sums to 100.
+approximate: ProductionVariants[1].InstanceType -> instance_type: Machine type names belong to one vendor, so a new type must be chosen by hand.
+approximate: ProductionVariants[1].ManagedInstanceScaling.MaxInstanceCount -> autoscale profile maximum capacity: Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.
+approximate: ProductionVariants[1].ManagedInstanceScaling.MinInstanceCount -> autoscale profile minimum capacity: Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.
+approximate: ProductionVariants[1].ManagedInstanceScaling.Status -> autoscale setting: Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.
+approximate: ProductionVariants[1].ModelName -> model: The model must be registered again and referenced in the new form.
+approximate: ProductionVariants[1].VariantName -> name: Both name the thing, but naming rules and uniqueness differ between platforms.

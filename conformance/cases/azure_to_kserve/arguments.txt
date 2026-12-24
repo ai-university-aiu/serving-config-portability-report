@@ -1,0 +1,7 @@
+report
+--input
+conformance/inputs/azure_deployment.yaml
+--source_platform
+azure
+--target_platform
+kserve
