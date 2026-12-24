@@ -1,0 +1,3 @@
+validate
+--mapping
+conformance/inputs/table_without_a_citation.json

@@ -1,0 +1,7 @@
+report
+--input
+conformance/inputs/anchor.yaml
+--source_platform
+azure
+--target_platform
+vertex

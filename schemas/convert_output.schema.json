@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "convert_output",
+ "type": "object",
+ "properties": {
+  "neutral": {
+   "type": "object",
+   "properties": {
+    "neutral_format_version": {
+     "const": "1"
+    },
+    "source_platform": {
+     "enum": [
+      "sagemaker",
+      "vertex",
+      "azure",
+      "kserve"
+     ]
+    },
+    "mapping_version": {
+     "type": "string"
+    },
+    "mapping_date": {
+     "type": "string"
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "concept": {
+        "type": "string"
+       },
+       "source_path": {
+        "type": "string"
+       },
+       "value": {}
+      },
+      "required": [
+       "concept",
+       "source_path",
+       "value"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "neutral_format_version",
+    "source_platform",
+    "mapping_version",
+    "mapping_date",
+    "fields"
+   ],
+   "additionalProperties": false
+  },
+  "losses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source_path": {
+      "type": "string"
+     },
+     "concept": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "verdict": {
+      "enum": [
+       "exact",
+       "approximate",
+       "none",
+       "unknown"
+      ]
+     },
+     "unmapped": {
+      "type": "boolean"
+     },
+     "target_path": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "source_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "target_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "source_path",
+     "concept",
+     "verdict",
+     "unmapped",
+     "target_path",
+     "note",
+     "source_citation_url",
+     "target_citation_url"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "neutral",
+  "losses"
+ ],
+ "additionalProperties": false
+}

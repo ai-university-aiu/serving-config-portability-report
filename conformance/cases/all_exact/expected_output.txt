@@ -1,0 +1,41 @@
+{
+  "exact_fields": [
+    {
+      "concept": "maximum_instance_count",
+      "note": "Both are the most instances reached while scaling.",
+      "source_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "source_path": "spec.predictor.maxReplicas",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+      "unmapped": false,
+      "verdict": "exact"
+    },
+    {
+      "concept": "minimum_instance_count",
+      "note": "Both are the fewest instances kept while scaling.",
+      "source_citation_url": "https://kserve.github.io/website/docs/reference/crd-api",
+      "source_path": "spec.predictor.minReplicas",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+      "unmapped": false,
+      "verdict": "exact"
+    }
+  ],
+  "exit_code": 0,
+  "fields_total": 2,
+  "ignored_fields": [],
+  "losses": [],
+  "mapping_date": "2026-12-24",
+  "mapping_version": "1.0.0",
+  "report_format_version": "1",
+  "source_platform": "kserve",
+  "summary": {
+    "approximate": 0,
+    "exact": 2,
+    "ignored": 0,
+    "none": 0,
+    "unknown": 0,
+    "unmapped": 0
+  },
+  "target_platform": "vertex"
+}

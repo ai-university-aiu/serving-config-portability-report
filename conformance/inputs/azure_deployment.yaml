@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: blue
+endpoint_name: scoring
+instance_type: Standard_DS3_v2
+instance_count: 3
+environment_variables:
+  LOG_LEVEL: info
+request_settings:
+  request_timeout_ms: 5000
+data_collector:
+  sampling_rate: 0.5

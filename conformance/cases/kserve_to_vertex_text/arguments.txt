@@ -1,0 +1,9 @@
+report
+--input
+conformance/inputs/kserve_service.yaml
+--source_platform
+kserve
+--target_platform
+vertex
+--output_format
+text

@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "loss_report",
+ "type": "object",
+ "properties": {
+  "report_format_version": {
+   "const": "1"
+  },
+  "source_platform": {
+   "enum": [
+    "sagemaker",
+    "vertex",
+    "azure",
+    "kserve"
+   ]
+  },
+  "target_platform": {
+   "enum": [
+    "sagemaker",
+    "vertex",
+    "azure",
+    "kserve"
+   ]
+  },
+  "mapping_version": {
+   "type": "string"
+  },
+  "mapping_date": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "object",
+   "properties": {
+    "exact": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "approximate": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "none": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unknown": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unmapped": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ignored": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "exact",
+    "approximate",
+    "none",
+    "unknown",
+    "unmapped",
+    "ignored"
+   ],
+   "additionalProperties": false
+  },
+  "fields_total": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "losses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source_path": {
+      "type": "string"
+     },
+     "concept": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "verdict": {
+      "enum": [
+       "exact",
+       "approximate",
+       "none",
+       "unknown"
+      ]
+     },
+     "unmapped": {
+      "type": "boolean"
+     },
+     "target_path": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "source_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "target_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "source_path",
+     "concept",
+     "verdict",
+     "unmapped",
+     "target_path",
+     "note",
+     "source_citation_url",
+     "target_citation_url"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "exact_fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source_path": {
+      "type": "string"
+     },
+     "concept": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "verdict": {
+      "enum": [
+       "exact",
+       "approximate",
+       "none",
+       "unknown"
+      ]
+     },
+     "unmapped": {
+      "type": "boolean"
+     },
+     "target_path": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": "string"
+     },
+     "source_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "target_citation_url": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "source_path",
+     "concept",
+     "verdict",
+     "unmapped",
+     "target_path",
+     "note",
+     "source_citation_url",
+     "target_citation_url"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "ignored_fields": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source_path": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source_path",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "exit_code": {
+   "enum": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "required": [
+  "report_format_version",
+  "source_platform",
+  "target_platform",
+  "mapping_version",
+  "mapping_date",
+  "summary",
+  "fields_total",
+  "losses",
+  "exact_fields",
+  "ignored_fields",
+  "exit_code"
+ ],
+ "additionalProperties": false
+}

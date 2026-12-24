@@ -1,0 +1,500 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "mapping_table",
+ "type": "object",
+ "properties": {
+  "mapping_format_version": {
+   "const": "1"
+  },
+  "mapping_version": {
+   "type": "string"
+  },
+  "mapping_date": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source_id": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "opened_on": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source_id",
+     "url",
+     "opened_on"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "platforms": {
+   "type": "object",
+   "properties": {
+    "sagemaker": {
+     "type": "object",
+     "properties": {
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "concept": {
+          "type": "string",
+          "pattern": "^[a-z]+(_[a-z]+)*$"
+         },
+         "citation": {
+          "type": "string"
+         },
+         "sensitive": {
+          "type": "boolean"
+         },
+         "targets": {
+          "type": "object",
+          "propertyNames": {
+           "enum": [
+            "sagemaker",
+            "vertex",
+            "azure",
+            "kserve"
+           ]
+          },
+          "additionalProperties": {
+           "type": "object",
+           "properties": {
+            "verdict": {
+             "enum": [
+              "exact",
+              "approximate",
+              "none",
+              "unknown"
+             ]
+            },
+            "target_path": {
+             "type": "string"
+            },
+            "citation": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string"
+            },
+            "value_scale": {
+             "type": "number"
+            },
+            "target_minimum": {
+             "type": "number"
+            },
+            "target_maximum": {
+             "type": "number"
+            },
+            "target_integer": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "verdict"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "path",
+         "concept",
+         "citation",
+         "targets"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "ignored": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "citation": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path",
+         "reason",
+         "citation"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "fields",
+      "ignored"
+     ],
+     "additionalProperties": false
+    },
+    "vertex": {
+     "type": "object",
+     "properties": {
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "concept": {
+          "type": "string",
+          "pattern": "^[a-z]+(_[a-z]+)*$"
+         },
+         "citation": {
+          "type": "string"
+         },
+         "sensitive": {
+          "type": "boolean"
+         },
+         "targets": {
+          "type": "object",
+          "propertyNames": {
+           "enum": [
+            "sagemaker",
+            "vertex",
+            "azure",
+            "kserve"
+           ]
+          },
+          "additionalProperties": {
+           "type": "object",
+           "properties": {
+            "verdict": {
+             "enum": [
+              "exact",
+              "approximate",
+              "none",
+              "unknown"
+             ]
+            },
+            "target_path": {
+             "type": "string"
+            },
+            "citation": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string"
+            },
+            "value_scale": {
+             "type": "number"
+            },
+            "target_minimum": {
+             "type": "number"
+            },
+            "target_maximum": {
+             "type": "number"
+            },
+            "target_integer": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "verdict"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "path",
+         "concept",
+         "citation",
+         "targets"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "ignored": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "citation": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path",
+         "reason",
+         "citation"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "fields",
+      "ignored"
+     ],
+     "additionalProperties": false
+    },
+    "azure": {
+     "type": "object",
+     "properties": {
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "concept": {
+          "type": "string",
+          "pattern": "^[a-z]+(_[a-z]+)*$"
+         },
+         "citation": {
+          "type": "string"
+         },
+         "sensitive": {
+          "type": "boolean"
+         },
+         "targets": {
+          "type": "object",
+          "propertyNames": {
+           "enum": [
+            "sagemaker",
+            "vertex",
+            "azure",
+            "kserve"
+           ]
+          },
+          "additionalProperties": {
+           "type": "object",
+           "properties": {
+            "verdict": {
+             "enum": [
+              "exact",
+              "approximate",
+              "none",
+              "unknown"
+             ]
+            },
+            "target_path": {
+             "type": "string"
+            },
+            "citation": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string"
+            },
+            "value_scale": {
+             "type": "number"
+            },
+            "target_minimum": {
+             "type": "number"
+            },
+            "target_maximum": {
+             "type": "number"
+            },
+            "target_integer": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "verdict"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "path",
+         "concept",
+         "citation",
+         "targets"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "ignored": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "citation": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path",
+         "reason",
+         "citation"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "fields",
+      "ignored"
+     ],
+     "additionalProperties": false
+    },
+    "kserve": {
+     "type": "object",
+     "properties": {
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "concept": {
+          "type": "string",
+          "pattern": "^[a-z]+(_[a-z]+)*$"
+         },
+         "citation": {
+          "type": "string"
+         },
+         "sensitive": {
+          "type": "boolean"
+         },
+         "targets": {
+          "type": "object",
+          "propertyNames": {
+           "enum": [
+            "sagemaker",
+            "vertex",
+            "azure",
+            "kserve"
+           ]
+          },
+          "additionalProperties": {
+           "type": "object",
+           "properties": {
+            "verdict": {
+             "enum": [
+              "exact",
+              "approximate",
+              "none",
+              "unknown"
+             ]
+            },
+            "target_path": {
+             "type": "string"
+            },
+            "citation": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string"
+            },
+            "value_scale": {
+             "type": "number"
+            },
+            "target_minimum": {
+             "type": "number"
+            },
+            "target_maximum": {
+             "type": "number"
+            },
+            "target_integer": {
+             "type": "boolean"
+            }
+           },
+           "required": [
+            "verdict"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "path",
+         "concept",
+         "citation",
+         "targets"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "ignored": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "path": {
+          "type": "string"
+         },
+         "reason": {
+          "type": "string"
+         },
+         "citation": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "path",
+         "reason",
+         "citation"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "fields",
+      "ignored"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "sagemaker",
+    "vertex",
+    "azure",
+    "kserve"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "mapping_format_version",
+  "mapping_version",
+  "mapping_date",
+  "sources",
+  "platforms"
+ ],
+ "additionalProperties": false
+}

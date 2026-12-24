@@ -1,0 +1,7 @@
+vertex to sagemaker, mapping 1.0.0 dated 2026-12-24
+exact 2, approximate 5, none 0, unknown 0, unmapped 0, ignored 1
+approximate: deployedModels[0].dedicatedResources.machineSpec.machineType -> ProductionVariants[].InstanceType: Machine type names belong to one vendor, so a new type must be chosen by hand.
+approximate: deployedModels[0].id -> ProductionVariants[].VariantName: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: deployedModels[0].model -> ProductionVariants[].ModelName: The model must be created again.
+approximate: displayName -> EndpointConfigName: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: trafficSplit -> ProductionVariants[].InitialVariantWeight: Percentages become weights, and deployed model identifiers become variant names.

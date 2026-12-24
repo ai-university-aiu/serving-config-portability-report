@@ -1,0 +1,96 @@
+{
+  "exact_fields": [],
+  "exit_code": 1,
+  "fields_total": 8,
+  "ignored_fields": [
+    {
+      "reason": "Set by the service and not a choice to carry over.",
+      "source_path": "name"
+    }
+  ],
+  "losses": [
+    {
+      "concept": "instance_type",
+      "note": "Machine type names belong to one vendor, so a new type must be chosen by hand.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#MachineSpec",
+      "source_path": "deployedModels[0].dedicatedResources.machineSpec.machineType",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "target_path": "instance_type",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "maximum_instance_count",
+      "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "source_path": "deployedModels[0].dedicatedResources.maxReplicaCount",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/how-to-autoscale-endpoints?view=azureml-api-2",
+      "target_path": "autoscale profile maximum capacity",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "minimum_instance_count",
+      "note": "Autoscaling is a separate Azure Monitor autoscale setting, not a key of the deployment file.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "source_path": "deployedModels[0].dedicatedResources.minReplicaCount",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/how-to-autoscale-endpoints?view=azureml-api-2",
+      "target_path": "autoscale profile minimum capacity",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "deployed_model_identifier",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "source_path": "deployedModels[0].id",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "target_path": "name",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "model_reference",
+      "note": "The model must be registered again.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "source_path": "deployedModels[0].model",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-deployment-managed-online?view=azureml-api-2",
+      "target_path": "model",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "endpoint_display_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "source_path": "displayName",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online?view=azureml-api-2",
+      "target_path": "name",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "traffic_split",
+      "note": "Percentages carry over, but the keys must become deployment names.",
+      "source_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "source_path": "trafficSplit",
+      "target_citation_url": "https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-endpoint-online?view=azureml-api-2",
+      "target_path": "traffic",
+      "unmapped": false,
+      "verdict": "approximate"
+    }
+  ],
+  "mapping_date": "2026-12-24",
+  "mapping_version": "1.0.0",
+  "report_format_version": "1",
+  "source_platform": "vertex",
+  "summary": {
+    "approximate": 7,
+    "exact": 0,
+    "ignored": 1,
+    "none": 0,
+    "unknown": 0,
+    "unmapped": 0
+  },
+  "target_platform": "azure"
+}

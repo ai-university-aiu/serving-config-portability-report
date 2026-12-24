@@ -1,0 +1,9 @@
+report
+--input
+conformance/inputs/kserve_service.yaml
+--source_platform
+kserve
+--target_platform
+azure
+--output_format
+text

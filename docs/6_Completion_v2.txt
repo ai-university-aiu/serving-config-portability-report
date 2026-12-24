@@ -1,0 +1,73 @@
+Repository: serving-config-portability-report - Version 2 - 2026-12-24
+
+COMPLETION
+
+This document reports the status of version 0.1.0 and only what was run, on one Linux machine.
+
+WHAT EXISTS
+
+• A Rust library and command line program with the commands convert, report, and validate.
+
+• A mapping table, version 1.0.0, with 133 source fields (42 SageMaker, 35 Vertex AI, 28 Azure ML, 28 KServe), 24 ignored fields, and 17 cited pages opened on 2026-12-24.
+
+• Its 399 target cells are 27 exact, 205 approximate, 63 none, and 104 unknown.
+
+• Published JSON schemas and 17 conformance cases.
+
+• Optional cloud storage adapters behind the features google_cloud, amazon_web_services, and microsoft_azure.
+
+HOW IT WAS TESTED
+
+• The command cargo test ran 33 tests, all passing: 24 Chicago School tests, 5 London School tests, 3 property tests, and 1 replay of the 17 conformance cases.
+
+• The command cargo test --all-features with EMULATOR_TESTS=1 ran 40 tests, all passing: the 33, 4 cloud storage tests with a store held in memory, and 3 emulator tests.
+
+• Without EMULATOR_TESTS=1 the 3 emulator tests only print a skip note.
+
+• The command cargo clippy --all-targets --all-features reported 0 warnings.
+
+• A script found 0 lines of Rust without an English Readable Code comment directly above, out of 978 code lines; it does not judge the quality of comments.
+
+TEST FIRST, HONESTLY
+
+The first 30 command tests and the 4 cloud storage tests were run and seen to fail before the code was written, and so were the 3 later tests for flaws.
+
+The conformance cases were recorded from the program's own output after it was built, so they guard against change and do not prove correctness.
+
+The emulator tests were written after the adapter.
+
+The mapping table is data and was written before the code that reads it.
+
+PLATFORM COMPATIBILITY
+
+• Open source path on local files: tested.
+
+• Amazon S3 addresses: tested only against the emulator moto (read, write, missing object).
+
+• Azure addresses: tested only against the emulator Azurite (write, read, missing object).
+
+• Google Cloud addresses: reading tested only against the emulator fake-gcs-server; that emulator refused the write with exit code 3, and real Google writes are untested.
+
+• No real cloud was contacted, and no platform is claimed as supported on its real service.
+
+NOT TESTED
+
+• macOS and Windows.
+
+• Configuration files exported from real vendor accounts; the example inputs were written by hand.
+
+• The verdicts have not been reviewed by a second person or by any vendor.
+
+NOT BUILT
+
+Target file generation, a list of settings the target requires, the REST service, and client libraries for other languages.
+
+KNOWN LIMITS
+
+• The table covers only fields seen on the cited pages, so real files may hold unmapped fields and give exit code 2.
+
+• Exit code 0 means every field present has an exact counterpart, not that the target will behave the same.
+
+• Vendor pages change, and the table is only as current as its date.
+
+• Annotations, addresses, and other values that are not environment variables are printed by convert.

@@ -1,0 +1,6 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "input_kserve",
+ "type": "object",
+ "description": "Field names are checked against the mapping table, not by this schema; unknown names are reported."
+}

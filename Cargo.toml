@@ -1,0 +1,37 @@
+[package]
+name = "serving_config_portability_report"
+version = "0.1.0"
+edition = "2024"
+description = "Reports which model serving settings carry over between SageMaker, Vertex AI, Azure ML and KServe, with citations."
+license = "Apache-2.0"
+repository = "https://github.com/ai-university-aiu/serving-config-portability-report"
+
+[lib]
+name = "serving_config_portability_report"
+path = "src/lib.rs"
+
+[[bin]]
+name = "serving_config_portability_report"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+futures = { version = "0.3", default-features = false, features = ["std"], optional = true }
+object_store = { version = "0.13", default-features = false, optional = true }
+serde = "1"
+serde_json = "1.0"
+tokio = { version = "1", features = ["rt"], optional = true }
+yaml-rust2 = { version = "0.10", default-features = false }
+
+[dev-dependencies]
+jsonschema = { version = "0.67", default-features = false }
+proptest = "1"
+
+[profile.release]
+opt-level = 3
+
+[features]
+cloud_storage = ["dep:object_store", "dep:tokio", "dep:futures"]
+google_cloud = ["cloud_storage", "object_store/gcp"]
+amazon_web_services = ["cloud_storage", "object_store/aws"]
+microsoft_azure = ["cloud_storage", "object_store/azure"]

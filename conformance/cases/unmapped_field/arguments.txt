@@ -1,0 +1,7 @@
+report
+--input
+conformance/inputs/unmapped.json
+--source_platform
+azure
+--target_platform
+sagemaker

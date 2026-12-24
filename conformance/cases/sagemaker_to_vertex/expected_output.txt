@@ -1,0 +1,202 @@
+{
+  "exact_fields": [
+    {
+      "concept": "data_capture_sampling_fraction",
+      "note": "A percentage becomes a fraction above 0 up to 1.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DataCaptureConfig.html",
+      "source_path": "DataCaptureConfig.InitialSamplingPercentage",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "predictRequestResponseLoggingConfig.samplingRate",
+      "unmapped": false,
+      "verdict": "exact"
+    },
+    {
+      "concept": "maximum_instance_count",
+      "note": "Both are the most instances reached while scaling.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantManagedInstanceScaling.html",
+      "source_path": "ProductionVariants[1].ManagedInstanceScaling.MaxInstanceCount",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+      "unmapped": false,
+      "verdict": "exact"
+    }
+  ],
+  "exit_code": 1,
+  "fields_total": 18,
+  "ignored_fields": [],
+  "losses": [
+    {
+      "concept": "data_capture_direction",
+      "note": "No mapping has been verified for this field.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DataCaptureConfig.html",
+      "source_path": "DataCaptureConfig.CaptureOptions",
+      "target_citation_url": null,
+      "target_path": null,
+      "unmapped": false,
+      "verdict": "unknown"
+    },
+    {
+      "concept": "data_capture_destination",
+      "note": "The target writes to a BigQuery table, not object storage.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DataCaptureConfig.html",
+      "source_path": "DataCaptureConfig.DestinationS3Uri",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "predictRequestResponseLoggingConfig.bigqueryDestination",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "data_capture_switch",
+      "note": "Data goes to a different kind of store.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DataCaptureConfig.html",
+      "source_path": "DataCaptureConfig.EnableCapture",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "predictRequestResponseLoggingConfig.enabled",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "configuration_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html",
+      "source_path": "EndpointConfigName",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "displayName",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "initial_instance_count",
+      "note": "The target states a minimum and a maximum, and no separate starting count.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[0].InitialInstanceCount",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "traffic_weight",
+      "note": "A relative weight must become a whole percentage that sums to 100.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[0].InitialVariantWeight",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "trafficSplit",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "instance_type",
+      "note": "Machine type names belong to one vendor, so a new type must be chosen by hand.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[0].InstanceType",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#MachineSpec",
+      "target_path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "model_reference",
+      "note": "The model must be registered again and referenced by its new resource name.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[0].ModelName",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "deployedModels[].model",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "variant_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[0].VariantName",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "deployedModels[].displayName",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "initial_instance_count",
+      "note": "The target states a minimum and a maximum, and no separate starting count.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[1].InitialInstanceCount",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "traffic_weight",
+      "note": "A relative weight must become a whole percentage that sums to 100.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[1].InitialVariantWeight",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "trafficSplit",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "instance_type",
+      "note": "Machine type names belong to one vendor, so a new type must be chosen by hand.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[1].InstanceType",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/Shared.Types/CustomJobSpec#MachineSpec",
+      "target_path": "deployedModels[].dedicatedResources.machineSpec.machineType",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "minimum_instance_count",
+      "note": "Both are the fewest instances kept while scaling. The value lies outside the documented range of the target.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantManagedInstanceScaling.html",
+      "source_path": "ProductionVariants[1].ManagedInstanceScaling.MinInstanceCount",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.minReplicaCount",
+      "unmapped": false,
+      "verdict": "none"
+    },
+    {
+      "concept": "managed_scaling_switch",
+      "note": "The target has no switch; scaling follows from the replica limits.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantManagedInstanceScaling.html",
+      "source_path": "ProductionVariants[1].ManagedInstanceScaling.Status",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/DedicatedResources",
+      "target_path": "deployedModels[].dedicatedResources.maxReplicaCount",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "model_reference",
+      "note": "The model must be registered again and referenced by its new resource name.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[1].ModelName",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "deployedModels[].model",
+      "unmapped": false,
+      "verdict": "approximate"
+    },
+    {
+      "concept": "variant_name",
+      "note": "Both name the thing, but naming rules and uniqueness differ between platforms.",
+      "source_citation_url": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html",
+      "source_path": "ProductionVariants[1].VariantName",
+      "target_citation_url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.endpoints",
+      "target_path": "deployedModels[].displayName",
+      "unmapped": false,
+      "verdict": "approximate"
+    }
+  ],
+  "mapping_date": "2026-12-24",
+  "mapping_version": "1.0.0",
+  "report_format_version": "1",
+  "source_platform": "sagemaker",
+  "summary": {
+    "approximate": 14,
+    "exact": 2,
+    "ignored": 0,
+    "none": 1,
+    "unknown": 1,
+    "unmapped": 0
+  },
+  "target_platform": "vertex"
+}

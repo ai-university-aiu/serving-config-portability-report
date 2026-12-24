@@ -1,0 +1,7 @@
+azure to vertex, mapping 1.0.0 dated 2026-12-24
+exact 2, approximate 5, none 0, unknown 0, unmapped 0, ignored 1
+approximate: endpoint_name -> displayName: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: environment_variables -> containerSpec.env: Environment variables belong to the model object, not to the endpoint, and have their own limits.
+approximate: instance_type -> deployedModels[].dedicatedResources.machineSpec.machineType: Machine type names belong to one vendor, so a new type must be chosen by hand.
+approximate: name -> displayName: Both name the thing, but naming rules and uniqueness differ between platforms.
+approximate: request_settings.request_timeout_ms -> clientConnectionConfig.inferenceTimeout: The unit changes and the scope widens to the endpoint.
