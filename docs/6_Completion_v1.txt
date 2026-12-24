@@ -1,0 +1,7 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code, test, mapping table, or schema exists at the time of this version, and nothing has been run.

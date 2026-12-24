@@ -1,0 +1,13 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is a plan; nothing here has been run yet.
+
+• Report a SageMaker endpoint configuration against KServe and show which settings are approximate, none, or unknown.
+
+• Add a setting the table does not know and show exit code 2 with the field listed.
+
+• Report a configuration whose minimum instance count is zero against Vertex AI and show the range downgrade to none.
+
+• Remove one citation from a copy of the table and show validate refusing it.

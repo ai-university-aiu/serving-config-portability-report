@@ -1,0 +1,59 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+One Rust crate named serving_config_portability_report holds a library and a command line program.
+
+A crate is Rust's word for a package of code.
+
+MODULES
+
+• command_line - parses arguments and runs a command.
+
+• document_reader - turns JSON or YAML bytes into one tree of values with limits.
+
+• mapping_table - loads and validates the table.
+
+• field_walker - splits a document into mapped, ignored, and unmapped fields.
+
+• loss_report - judges each field and builds the neutral description and report.
+
+• report_writer - renders JSON and text.
+
+• storage_adapter - the trait for reading and writing, with the local implementation. A trait is a named set of operations that different pieces can provide.
+
+• cloud_storage - the optional adapter for the three cloud address forms.
+
+• error_model - the errors and their exit codes.
+
+DATA
+
+The built-in table is the file mappings/default_mapping.json, compiled into the program.
+
+The schemas folder holds a JSON schema for the input of each platform, the mapping table, and each output.
+
+The conformance folder holds example runs with their expected output and exit code.
+
+FIELD PATHS
+
+A path is written with dots between keys and the two brackets after a key that holds a list, such as ProductionVariants[].InstanceType.
+
+Inside the program a path is a list of segments, so a key containing a dot never matches a nested path.
+
+PLATFORM ADAPTERS
+
+The core takes bytes and returns bytes.
+
+Only the storage adapters know about any cloud, and they use the open source object_store crate with each platform's standard credential search.
+
+TRUST BOUNDARIES
+
+Input files and replacement mapping tables are untrusted.
+
+A validated replacement table shows only that citations are present, not that they are true.
+
+DECISIONS
+
+• A YAML event parser is used so that anchors and repeated keys can be refused.
+
+• Target files are not generated, because a generated file would hide the losses the tool exists to show.

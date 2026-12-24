@@ -1,0 +1,93 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of serving_config_portability_report, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+serving_config_portability_report reads one model serving configuration written for Amazon SageMaker, Google Cloud Vertex AI, Azure Machine Learning (Azure ML), or the open source project KServe, and says for every setting whether another of those four platforms has an exact counterpart, only an approximate one, none, or an unknown one, with a documentation citation.
+
+Model serving means keeping a trained model running so that programs can ask it for predictions.
+
+A serving configuration is the file that says how: which machine type, how many copies, and how traffic is divided between versions.
+
+A field is one named setting in that file.
+
+WHAT IT IS
+
+• A small deterministic command line program and library written in Rust.
+
+• A table lookup over a hand-made, versioned field mapping table in which every claim cites a vendor documentation page that was opened.
+
+• A producer of a neutral description and a loss report, both in JavaScript Object Notation (JSON).
+
+A loss report is a list of the settings that will not carry over unchanged.
+
+WHAT IT IS NOT
+
+• It does not deploy, change, or call anything on any cloud.
+
+• It does not write the configuration file of the target platform.
+
+• It does not translate pipelines, access roles, or model files.
+
+• It does not promise that the target will behave the same, even when every field is exact.
+
+• It is not a machine learning model and uses no statistics.
+
+GUIDING PRINCIPLES
+
+• principle_no_claim_without_citation - a verdict other than unknown cannot exist in a mapping table without a cited page.
+
+• principle_unknown_is_a_verdict - what was not checked is reported as unknown and never guessed.
+
+• principle_never_drop_silently - every field of the input appears in the report.
+
+• principle_same_input_same_answer - the same input and table give the same bytes of output.
+
+• principle_stand_alone - no code is shared with any other tool.
+
+WHO IT IS FOR AND THE PROBLEM IT SOLVES
+
+Machine learning platform engineers and architects move serving configurations between platforms by hand.
+
+A setting with no counterpart is silently left out, and the difference shows up in production.
+
+PRIOR-ART RECORD
+
+The check was repeated on 2026-12-24, before any code was written.
+
+Web searches run:
+
+• "tool convert SageMaker endpoint configuration to KServe InferenceService with loss report of unsupported fields".
+
+• "github model serving deployment spec translator Vertex AI Azure ML SageMaker KServe portability CLI open source".
+
+• "migrate Azure ML managed online deployment YAML to Vertex AI endpoint automated converter compatibility check".
+
+• "cloud-agnostic model serving configuration standard neutral specification compile to SageMaker Vertex KServe".
+
+• "SkyPilot OR BentoML OR MLflow deploy same YAML to SageMaker Vertex Azure ML endpoints multi-cloud serving tool 2026".
+
+• "Terraformer OR cf2tf convert SageMaker endpoint configuration to another cloud equivalent settings checker".
+
+• Five repository searches with the GitHub command line tool, all of which returned no repository.
+
+Pages opened and read:
+
+• https://kserve.github.io/website/docs/reference/crd-api - the KServe interface reference, which describes no import from another platform.
+
+• https://github.com/kserve/kserve/issues/5517 - a feature request that compares the four platforms and offers no converter.
+
+• https://mlflow.org/docs/latest/ml/deployment/ and https://mlflow.org/docs/latest/ml/deployment/deploy-model-to-sagemaker/ - MLflow deploys models to targets; the pages read describe no configuration translation.
+
+• https://fgarofalo56.github.io/csa-inabox/migrations/gcp-to-azure/ai-ml-migration/ - a written migration guide with code examples and no converter.
+
+• The vendor reference pages listed in the mapping table, none of which describes a converter.
+
+Pages that failed: https://kserve.github.io/website/docs/concepts/resources/inferenceservice answered 404.
+
+Verdict: NONE FOUND.
+
+Confidence is medium-low, because vendor migration utilities and infrastructure-as-code tools were not examined one by one, so a partial converter could exist.

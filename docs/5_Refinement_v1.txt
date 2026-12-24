@@ -1,0 +1,41 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+REFINEMENT
+
+TEST PLAN
+
+Test-Driven Development (TDD) means writing a failing test before the code.
+
+• Chicago School tests use the real modules together and check results.
+
+• London School tests replace the storage adapter with a recording fake and check the conversation between the program and its storage.
+
+• Property tests generate many inputs and check rules that must always hold: no panic on any bytes, every leaf of a document accounted for, and the same input giving the same output.
+
+• Conformance tests replay the example runs byte for byte.
+
+• Table tests check that the built-in table validates and that removing any citation makes it invalid.
+
+• Cloud tests use a store held in memory, and local emulators when EMULATOR_TESTS is 1.
+
+RISKS
+
+• Vendor schemas change: the table carries a version, a date, and the opening date of each source.
+
+• A wrong mapping: each claim cites a page so a reader can check it, and doubtful claims are approximate or unknown.
+
+• Hostile input: strict parsing and limits.
+
+• False comfort: documents state that exit code 0 does not prove equal behaviour.
+
+GATE CHECKLIST
+
+• All tests pass with default and all features.
+
+• The lint tool cargo clippy reports no warnings.
+
+• Every line of Rust has an English Readable Code comment above it.
+
+• The mapping table validates.
+
+• The Completion document states what was measured and what was not.

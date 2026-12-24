@@ -1,0 +1,117 @@
+Repository: serving-config-portability-report - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document is written in stand-alone English Readable Code (ERC), which expresses logic as structured English sentences, so it carries no Purpose clauses.
+
+THE COMMAND DISPATCHER
+
+Define a function called command_line_execute with parameters arguments and storage that performs the following operations:
+
+Call the function command_line_parse with parameter arguments and store the result in request.
+
+If request is a configuration error, then return exit code two to the calling function.
+
+If the command is equal to validate, then call the function mapping_table_load with parameters request and storage and return its exit code to the calling function.
+
+Call the function mapping_table_load with parameters request and storage and store the result in table.
+
+Call the function storage_adapter_read with parameters the input location and the maximum size and store the result in input_bytes.
+
+Call the function document_reader_read with parameters input_bytes and the input name and store the result in document.
+
+Call the function field_walker_walk with parameters document and the source platform of table and store the result in found_fields.
+
+If found_fields holds no mapped field and no unmapped field, then return exit code two to the calling function.
+
+Call the function loss_report_build with parameters found_fields and the target platform and store the result in report.
+
+Call the function report_writer_write with parameters report and request.
+
+Return the exit code of report to the calling function.
+
+End the function definition.
+
+READING A DOCUMENT
+
+Define a function called document_reader_read with parameters bytes and name that performs the following operations:
+
+If the bytes are not valid text in the 8-bit Unicode Transformation Format (UTF-8), then return an unreadable input error to the calling function.
+
+Choose JSON or YAML from the file name, or else from the first visible character.
+
+Build a tree of values while counting depth and values.
+
+If a key repeats inside one object, or a limit is passed, or a refused YAML construct appears, then return a schema error to the calling function.
+
+If the top value is not an object, then return a schema error to the calling function.
+
+Return the tree to the calling function.
+
+End the function definition.
+
+WALKING THE FIELDS
+
+Define a function called field_walker_visit with parameters node, segments, and table that performs the following operations:
+
+If an ignored entry of table has a path equal to segments, then record node as ignored and return to the calling function.
+
+If a mapping entry of table has a path equal to segments, then record node as a mapped field and return to the calling function.
+
+If segments is a proper beginning of some path in table and node is a non-empty object, then visit every member with its key added to segments and return to the calling function.
+
+If segments is a proper beginning of some path in table and node is a non-empty list, then visit every item with a list marker added to segments and return to the calling function.
+
+If segments is a proper beginning of some path in table and node is an empty object or list, then return to the calling function.
+
+Record node as an unmapped field.
+
+End the function definition.
+
+JUDGING ONE FIELD
+
+Define a function called loss_report_judge with parameters field and target that performs the following operations:
+
+Set verdict to the verdict of the entry for target.
+
+If verdict is exact or approximate and the entry states a minimum or a maximum, then check the value.
+
+If the value is not a number and verdict is exact, then set verdict to approximate.
+
+Else if the value multiplied by the value scale lies outside the range, then set verdict to none.
+
+Return verdict with the target path, note, and citations to the calling function.
+
+End the function definition.
+
+THE EXIT CODE OF A REPORT
+
+If any field is unmapped, then the exit code is two.
+
+Else if any field is not exact, then the exit code is one.
+
+Otherwise the exit code is zero.
+
+VALIDATING A MAPPING TABLE
+
+Define a function called mapping_table_validate with parameter table that performs the following operations:
+
+For each source, check that its identifier is unique, its URL begins with https, and its opening date has the form year, month, day.
+
+For each platform, check that no two entries share a path.
+
+Check that no entry path lies inside another entry path.
+
+For each entry, check that the concept is a whole-word snake_case name and that the citation names a listed source.
+
+For each entry, check that a verdict is stated for every other platform and for no other name.
+
+For each verdict other than unknown, check that its citation names a listed source.
+
+For each exact or approximate verdict, check that a target path is stated.
+
+If any check fails, then return a schema error that lists every failure to the calling function.
+
+Return success to the calling function.
+
+End the function definition.
